@@ -216,9 +216,12 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 <body>
     <div class="login-container">
         <div class="apple-logo">
-            <i class="fab fa-apple"></i>
+            <img
+                src="web/assets/headerbanhang/logo-tht-true-milk.png"
+                alt="ShopDunk Logo"
+            />
         </div>
-        <h2 class="login-title">Đăng nhập vào Store</h2>
+        <h2 class="login-title">Đăng nhập vào Cửa hàng TH</h2>
         <?php
         if (isset($error)) {
             if ($error == 'invalid_password') {
@@ -234,7 +237,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         <form method="POST" action="">
             <div class="form-group">
                 <label for="email">Email</label>
-                <input type="email" id="email" name="email" placeholder="apple@example.com" required>
+                <input type="email" id="email" name="email" placeholder="th-true-milk@example.com" required>
             </div>
             <div class="form-group">
                 <label for="password">Mật khẩu</label>

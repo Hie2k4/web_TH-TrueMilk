@@ -1,0 +1,50 @@
+<?php
+require_once '../config/config.php';
+
+if (isset($_POST['import'])) {
+    $file = $_FILES['file']['tmp_name'];
+
+    if ($_FILES['file']['error'] == 0) {
+        $handle = fopen($file, "r");
+        $i = 0;
+
+        while (($row = fgetcsv($handle, 1000, ",")) !== FALSE) {
+            if ($i == 0) { $i++; continue; } // bỏ dòng tiêu đề
+
+            $name = $row[0];
+            $category_id = $row[1];
+            $price = $row[2];
+            $quantity = $row[3];
+            $description = $row[4];
+            $status = $row[5];
+
+            $sql = "INSERT INTO products (name, category_id, price, quantity, description, status)
+                    VALUES ('$name', '$category_id', '$price', '$quantity', '$description', '$status')";
+            mysqli_query($conn, $sql);
+        }
+
+        fclose($handle);
+        echo "<script>alert('Nhập sản phẩm thành công!');window.location='products.php';</script>";
+    } else {
+        echo "<script>alert('Vui lòng chọn file CSV hợp lệ!');</script>";
+    }
+}
+?>
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Nhập sản phẩm từ Excel</title>
+</head>
+<body style="font-family: Arial; padding: 20px;">
+    <h2>📥 Nhập sản phẩm từ file CSV</h2>
+    <form method="POST" enctype="multipart/form-data">
+        <input type="file" name="file" accept=".csv" required>
+        <button type="submit" name="import">Nhập dữ liệu</button>
+    </form>
+    <p>💡 File CSV phải có dạng: <br>
+       <b>name,category_id,price,quantity,description,status</b></p>
+    <a href="products.php">⬅️ Quay lại trang sản phẩm</a>
+</body>
+</html>

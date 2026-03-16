@@ -2,7 +2,7 @@
 session_start();
 require_once '../config/config.php';
 
-// Kiểm tra đăng nhập
+// // Kiểm tra đăng nhập
 if (!isset($_SESSION['loggedin']) || $_SESSION['loggedin'] !== true) {
     header("Location: login.php");
     exit;

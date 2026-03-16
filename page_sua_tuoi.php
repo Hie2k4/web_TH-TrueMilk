@@ -5,7 +5,7 @@
 $sql = "SELECT p.* 
         FROM products p
         INNER JOIN categories c ON p.category_id = c.id
-        WHERE c.name = 'iphone'
+        WHERE c.name = 'sữa tươi'
         ORDER BY p.id DESC" ;
 $iphones = mysqli_query($conn, $sql);
 
@@ -17,20 +17,20 @@ include 'web/components/head.php';
     <?php include 'web/components/header.php'; ?>
 
      <!-- slidebar -->
-    <div class="slider">
+    <!-- <div class="slider">
       <div class="slides">
-        <img src="web/assets/main/banner iP16sr_PC.png" alt="Ảnh 1" class="slide" />
-        <img src="web/assets/main/banner iPdsr_PC.png" alt="Ảnh 2" class="slide" />
-        <img src="web/assets/main/banner Mbsr_PC.png" alt="Ảnh 3" class="slide" />
+        <img src="web/assets/main/Banner-ngang_TH-1170-x-660-px.jpg" alt="Ảnh 1" class="slide" />
+        <img src="web/assets/main/banner_2.png" alt="Ảnh 2" class="slide" />
+        <img src="web/assets/main/banner_3.png" alt="Ảnh 3" class="slide" />
       </div>
       <button class="prev" onclick="prevSlide()">❮</button>
       <button class="next" onclick="nextSlide()">❯</button>
-    </div>
+    </div> -->
 
     <!-- product iphone -->
     <div class="sanpham">
       <a href="#">
-        <h2>iphone</h2>
+        <h2>Sữa tươi</h2>
       </a>
       <div class="products">
         <?php foreach ($iphones as $iphone):?>

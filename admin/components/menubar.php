@@ -1,6 +1,11 @@
 <?php
 $current_page = basename($_SERVER['PHP_SELF']);
 ?>
+<head>
+    <link
+  rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+/>
 <div class="sidebar">
     <div class="logo">
         <h2>Admin Panel</h2>
@@ -42,5 +47,24 @@ $current_page = basename($_SERVER['PHP_SELF']);
                 <span>Quản lý đơn hàng</span>
             </a>
         </li>
+        <li <?php echo $current_page == 'review.php' ? 'class="active"' : ''; ?>>
+            <a href="review.php">
+                <i class="fa-solid fa-comment"></i>
+                <span>Quản lý đánh giá</span>
+            </a>
+        </li>
+        <li <?php echo $current_page == 'supplier_management.php' ? 'class="active"' : ''; ?>>
+            <a href="supplier_management.php">
+               <i class="fas fa-shopping-cart"></i>
+                <span>Quản lý nhà cung cấp</span>
+            </a>
+        </li>
+        <li <?php echo $current_page == 'employee_management.php' ? 'class="active"' : ''; ?>>
+            <a href="employee_management.php">
+               <i class="fa-solid fa-address-card"></i>
+                <span>Quản lý nhân viên</span>
+            </a>
+        </li>
+        <li <?php echo $current_page == 'review.php' ? 'class="active"' : ''; ?>></li>
     </ul>
-</div> 
+</div>
